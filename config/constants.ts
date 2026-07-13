@@ -12,13 +12,17 @@ export const Messages = {
   dynamicProperties: {
     visibleAfterButton: 'Visible After 5 Seconds',
   },
+  browserWindows: {
+    /** Heading visible on the page that opens in a new tab. */
+    newTabHeading: 'New Tab',
+  },
 } as const;
-
+////////////////////////////////////////////////////////////
 export const Genders = ['Male', 'Female', 'Other'] as const;
 export type Gender = (typeof Genders)[number];
-
+////////////////////////////////////////////////////////////
 export const Hobbies = ['Sports', 'Reading', 'Music'] as const;
-
+////////////////////////////////////////////////////////////
 /** Test data for Task 109 — values satisfy client-side validation min lengths. */
 export const PracticeFormData = {
   name: 'Mohamed Gedo',
@@ -33,12 +37,14 @@ export const PracticeFormData = {
 
 export type PracticeFormRecord = typeof PracticeFormData;
 
+
+//////////////////////////////////////////////////////////////
 /** Relative path from project root for file-upload tests. */
 export const TestFiles = {
   sampleUpload: 'testdata/sample-upload.txt',
   samplePicture: 'testdata/sample-upload.txt',
 } as const;
-
+//////////////////////////////////////////////////////////////
 /** Values satisfy jQuery Validate rules on RegisterForm (min lengths on age/salary/department). */
 export const WebTableData = {
   firstName: 'mohamed',

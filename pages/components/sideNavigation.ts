@@ -13,6 +13,13 @@ export class SideNavigation {
     this.elementsSection = page.getByRole('heading', { name: 'Elements', exact: true });
   }
 
+  /** Expands a collapsible nav section only if it is not already open. */
+  private async ensureSectionExpanded(sectionButton: Locator): Promise<void> {
+    if ((await sectionButton.getAttribute('aria-expanded')) !== 'true') {
+      await sectionButton.click();
+    }
+  }
+
   async openRadioButton(): Promise<void> {
     await this.page.getByRole('link', { name: 'Radio Button' }).click();
   }
@@ -38,18 +45,14 @@ export class SideNavigation {
   }
 
   async openPracticeForm(): Promise<void> {
-    const formsSection = this.page.getByRole('button', { name: 'Forms' });
-    if ((await formsSection.getAttribute('aria-expanded')) !== 'true') {
-      await formsSection.click();
-    }
+    await this.ensureSectionExpanded(this.page.getByRole('button', { name: 'Forms' }));
     await this.page.getByRole('link', { name: 'Practice Form', exact: true }).click();
   }
 
   async openAlertsFramesAndWindows(): Promise<void> {
-    const alertsFramesAndWindowsSection = this.page.getByRole('button', { name: 'Alerts, Frames & Windows' });
-    if ((await alertsFramesAndWindowsSection.getAttribute('aria-expanded')) !== 'true') {
-      await alertsFramesAndWindowsSection.click();
-    }
+    await this.ensureSectionExpanded(
+      this.page.getByRole('button', { name: 'Alerts, Frames & Windows' }),
+    );
   }
 
   async openBrowserWindows(): Promise<void> {
@@ -57,10 +60,7 @@ export class SideNavigation {
   }
 
   async openWidgets(): Promise<void> {
-    const widgetsSection = this.page.getByRole('button', { name: 'Widgets' });
-    if ((await widgetsSection.getAttribute('aria-expanded')) !== 'true') {
-      await widgetsSection.click();
-    }
+    await this.ensureSectionExpanded(this.page.getByRole('button', { name: 'Widgets' }));
   }
 
   async openAutoComplete(): Promise<void> {

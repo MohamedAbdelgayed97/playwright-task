@@ -1,21 +1,18 @@
-import { test } from '@playwright/test';
-import { BasePage } from '../pages/basePage';
-import { SideNavigation } from '../pages/components/sideNavigation';
+import { test, expect } from '../fixtures';
 import { BrowserWindows } from '../pages/alerts frams and windows/BrowserWindows';
+import { Messages } from '../config/constants';
 
-test('Verify new tab functionality', async ({ page }) => {
-  const basePage = new BasePage(page);
-  const sideNavigation = new SideNavigation(page);
-  const browserWindows = new BrowserWindows(page);
+test.describe('Task 110 - Browser Windows', () => {
+  test('should open a new tab and display the correct page heading', async ({ page, sideNav }) => {
+    // Arrange
+    const browserWindows = new BrowserWindows(page);
+    await sideNav.openAlertsFramesAndWindows();
+    await sideNav.openBrowserWindows();
 
-  await basePage.open();
-  await sideNavigation.openAlertsFramesAndWindows();
-  await sideNavigation.openBrowserWindows();
+    // Act
+    const newPage = await browserWindows.openNewTab();
 
-  const newPage = await browserWindows.openNewTab();
-  try {
-    await browserWindows.verifyNewTabLabel(newPage);
-  } finally {
-    await newPage.close();
-  }
+    // Assert
+    await expect(browserWindows.newTabHeading(newPage)).toHaveText(Messages.browserWindows.newTabHeading);
+  });
 });

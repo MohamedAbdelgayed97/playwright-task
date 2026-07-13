@@ -1,6 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { BasePage } from '../pages/basePage';
-import { SideNavigation } from '../pages/components/sideNavigation';
+import { test, expect } from '../fixtures';
 import { WebTablesPage } from '../pages/elements/webTablesPage';
 import { WebTableData } from '../config/constants';
 
@@ -9,13 +7,10 @@ test.describe('Task 104 - Web Tables', () => {
 
   test('should add a record, capture screenshot, delete all rows, and leave an empty table', async ({
     page,
+    sideNav,
   }, testInfo) => {
     // Arrange
-    const basePage = new BasePage(page);
-    const sideNav = new SideNavigation(page);
     const webTablesPage = new WebTablesPage(page);
-
-    await basePage.open();
     await sideNav.openWebTables();
 
     // Act — order matches the exercise sheet

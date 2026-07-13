@@ -1,17 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { BasePage } from '../pages/basePage';
-import { SideNavigation } from '../pages/components/sideNavigation';
+import { test, expect } from '../fixtures';
 import { ButtonsPage } from '../pages/elements/buttonsPage';
 import { Messages } from '../config/constants';
 
 test.describe('Task 105 - Buttons', () => {
-  test('should click "Click Me" and show dynamic click message', async ({ page }) => {
+  test('should click "Click Me" and show dynamic click message', async ({ page, sideNav }) => {
     // Arrange
-    const basePage = new BasePage(page);
-    const sideNav = new SideNavigation(page);
     const buttonsPage = new ButtonsPage(page);
-
-    await basePage.open();
     await sideNav.openButtons();
 
     // Act
@@ -22,4 +16,3 @@ test.describe('Task 105 - Buttons', () => {
     await expect(buttonsPage.dynamicClickMessage).toHaveText(Messages.buttons.dynamicClickDone);
   });
 });
-

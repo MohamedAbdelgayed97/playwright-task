@@ -1,20 +1,17 @@
-import { test, expect } from '@playwright/test';
-import { BasePage } from '../pages/basePage';
-import { SideNavigation } from '../pages/components/sideNavigation';
+import { test, expect } from '../fixtures';
 import { UploadDownloadPage } from '../pages/elements/uploadDownloadPage';
 import { TestFiles } from '../config/constants';
 
 test.describe('Task 107 - Upload and Download', () => {
-  test('should upload a file and capture screenshot', async ({ page }, testInfo) => {
-    const basePage = new BasePage(page);
-    const sideNav = new SideNavigation(page);
+  test('should upload a file and capture screenshot', async ({ page, sideNav }, testInfo) => {
+    // Arrange
     const uploadPage = new UploadDownloadPage(page);
-
-    await basePage.open();
     await sideNav.openUploadAndDownload();
 
+    // Act
     await uploadPage.uploadFile(TestFiles.sampleUpload);
 
+    // Assert
     await expect(uploadPage.fileInput).toHaveValue(/sample-upload\.txt$/);
 
     const screenshot = await uploadPage.screenshotUploadSection();
