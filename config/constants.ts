@@ -1,3 +1,6 @@
+/** Base URL for API tests. jsonplaceholder.typicode.com is blocked on this network, so we use dummyjson.com. */
+export const API_BASE_URL = 'https://dummyjson.com';
+////////////////////////////////////////////////////////////
 /** Expected UI copy — single source of truth for assertions. */
 export const Messages = {
   radioButton: {
