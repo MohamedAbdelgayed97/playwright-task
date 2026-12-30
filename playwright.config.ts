@@ -1,4 +1,15 @@
+import tls from 'node:tls';
 import { defineConfig, devices } from '@playwright/test';
+
+// The company network inspects HTTPS with its own certificate, which Windows trusts but Node does not.
+// Trust the Windows certificates too, so API requests work with certificate checking still on.
+// Needs Node 24.5+ (older versions skip this).
+if (process.platform === 'win32' && typeof tls.setDefaultCACertificates === 'function') {
+  tls.setDefaultCACertificates([
+    ...tls.getCACertificates('default'),
+    ...tls.getCACertificates('system'),
+  ]);
+}
 
 export default defineConfig({
   testDir: './tests',
